@@ -1,12 +1,11 @@
-name: upterm-shell
+name: msf-shell
 on: workflow_dispatch
 
 jobs:
   shell:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
-      - name: Setup upterm session
-        uses: owenthereal/action-upterm@v2
+      - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
           wait-timeout-minutes: 30
