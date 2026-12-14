@@ -1,15 +1,11 @@
-name: scan-test
+name: ssh-check
 on: workflow_dispatch
 
 jobs:
-  scan:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Test port 22
-        run: |
-          echo "=== Test koneksi ke 50.254.252.138:22 ==="
-          timeout 10 bash -c 'cat < /dev/null > /dev/tcp/50.254.252.138/22' && echo "PORT 22 OPEN" || echo "PORT 22 FILTERED/CLOSED"
-      - name: Nmap scan
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq nmap
-          nmap -p 22,25,587,465 -sV 50.254.252.138
+      - name: Install nmap
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq nmap
+      - name: Cek versi SSH
+        run: nmap -p 22 -sV -Pn 50.254.252.138
