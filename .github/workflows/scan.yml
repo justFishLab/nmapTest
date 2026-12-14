@@ -1,11 +1,9 @@
-name: ssh-check
+name: interactive-shell
 on: workflow_dispatch
 
 jobs:
-  check:
+  shell:
     runs-on: ubuntu-latest
     steps:
-      - name: Install nmap
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq nmap
-      - name: Cek versi SSH
-        run: nmap -p 22 -sV -Pn 50.254.252.138
+      - uses: mxschmitt/action-tmate@v3
+        timeout-minutes: 30
