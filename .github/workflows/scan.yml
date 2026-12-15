@@ -1,12 +1,24 @@
 name: upterm-shell
+
 on: workflow_dispatch
 
 jobs:
   shell:
     runs-on: ubuntu-22.04
+    # Batas keras GitHub = 360 menit. Selama step upterm berjalan (mode attached),
+    # job tetap hidup selama sesi masih ada — inilah umur maksimal sesi.
+    timeout-minutes: 360
     steps:
       - name: Setup upterm session
         uses: owenthereal/action-upterm@v2
         with:
+          # Hanya kamu (dan key SSH yang terdaftar di akun GitHub kamu) yang boleh masuk.
           limit-access-to-actor: true
-          wait-timeout-minutes: 120
+          # Izinkan "ssh SESSION perintah" non-interaktiv — inilah yang dipakai
+          # otomasi kita; tidak menyentuh shell bersama, jadi sesi tidak bisa
+          # mati karena perintah yang dikirim.
+          allow-exec: true
+          # 0 = tanpa batas waktu join (mode attached). Sesi mati hanya kalau:
+          # job selesai / dibatalkan / 6 jam tercapai.
+          wait-timeout-minutes: 0
+          
